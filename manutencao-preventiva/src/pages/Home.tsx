@@ -109,31 +109,29 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Card 4: Orçamentos (Em Construção) */}
-          <div 
-            className="relative rounded-xl p-8 flex flex-col items-center text-center overflow-hidden opacity-60 animate-fade-in"
+          {/* Card 4: Orçamentos (Ativo) */}
+          <Link 
+            to="/orcamentos" 
+            className="group relative rounded-xl p-8 transition-all duration-300 hover:-translate-y-1 flex flex-col items-center text-center overflow-hidden animate-fade-in"
             style={{ 
               background: 'var(--color-surface-panel)', 
               border: '1px solid var(--color-border-default)',
+              boxShadow: '0 4px 20px rgba(0,0,0,0.1)',
               animationDelay: '200ms'
             }}
           >
-            <div className="absolute top-4 right-4">
-              <span className="text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded bg-orange-500/10 text-orange-400 border border-orange-500/20">
-                Em Construção
-              </span>
-            </div>
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-300 pointer-events-none" style={{ background: 'var(--color-accent)' }} />
             <div 
-              className="w-16 h-16 rounded-full flex items-center justify-center mb-5"
-              style={{ background: 'rgba(255,255,255,0.05)', color: 'var(--color-text-muted)' }}
+              className="w-16 h-16 rounded-full flex items-center justify-center mb-5 transition-transform duration-300 group-hover:scale-110"
+              style={{ background: 'var(--color-accent-muted)', color: 'var(--color-accent)' }}
             >
               <Calculator size={32} />
             </div>
             <h3 className="text-xl font-bold mb-2" style={{ color: 'var(--color-text-heading)' }}>Orçamentos</h3>
             <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>
-              Cálculo de custos de serviços, peças e simulações para usuários.
+              Cálculo de custos de impressão 3D, fila de solicitações e geração de PDF para usuários.
             </p>
-          </div>
+          </Link>
 
           {/* Card 5: Unidades (Em Construção) */}
           <div 

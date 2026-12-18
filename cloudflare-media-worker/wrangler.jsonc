@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ipelab-media",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-18",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "r2_buckets": [
+    {
+      "binding": "MEDIA_BUCKET",
+      "bucket_name": "ipelab-media"
+    }
+  ],
+  "vars": {
+    "SUPABASE_URL": "https://liyvnkjstmdvawyutqvg.supabase.co",
+    "SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxpeXZua2pzdG1kdmF3eXV0cXZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgyNjUzNTUsImV4cCI6MjEwMzg0MTM1NX0.YDWXsnNvj3iVBeNKzIk3H2IMYV__IesBCF3d4jiM2VI",
+    "ALLOWED_ORIGINS": "http://localhost:5173,https://manutencao-five.vercel.app"
+  }
+}

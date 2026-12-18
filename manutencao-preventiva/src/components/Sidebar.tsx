@@ -7,6 +7,7 @@ import {
   Wrench,
   ShieldAlert,
   FolderGit2,
+  Calculator,
   History,
   LogOut,
   ArrowLeft,
@@ -22,6 +23,7 @@ const NAV_ITEMS = [
   { path: '/executar', label: 'Executar', icon: Wrench },
   { path: '/corretivas', label: 'Corretivas', icon: ShieldAlert },
   { path: '/projetos', label: 'Projetos', icon: FolderGit2 },
+  { path: '/orcamentos', label: 'Orçamentos', icon: Calculator },
   { path: '/historico', label: 'Histórico', icon: History },
 ]
 

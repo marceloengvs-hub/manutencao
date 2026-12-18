@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @theme {
   --color-accent: #F97316;
@@ -58,11 +57,25 @@
   50% { box-shadow: 0 0 0 6px rgba(249, 115, 22, 0); }
 }
 
-/* ========= GLOBAL ========= */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* ========= GLOBAL (inside @layer base so Tailwind v4 utilities win) ========= */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.font-stitch-display {
+  font-family: 'Mulish', 'Inter', system-ui, sans-serif;
+}
+
+.font-stitch-body {
+  font-family: 'Instrument Sans', 'Inter', system-ui, sans-serif;
+}
+
+.font-stitch-mono {
+  font-family: 'Source Code Pro', 'JetBrains Mono', monospace;
 }
 
 html {

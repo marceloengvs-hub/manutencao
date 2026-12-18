@@ -12,6 +12,8 @@ import Agenda from './pages/Agenda'
 import Executar from './pages/Executar'
 import Corretivas from './pages/Corretivas'
 import Projetos from './pages/Projetos'
+import Orcamentos from './pages/Orcamentos'
+import IndicadoresOrcamentos from './pages/IndicadoresOrcamentos'
 import Historico from './pages/Historico'
 import Home from './pages/Home'
 
@@ -56,6 +58,8 @@ export default function App() {
               <Route path="executar" element={<Executar />} />
               <Route path="corretivas" element={<Corretivas />} />
               <Route path="projetos" element={<Projetos />} />
+              <Route path="orcamentos" element={<Orcamentos />} />
+              <Route path="orcamentos/indicadores" element={<IndicadoresOrcamentos />} />
               <Route path="historico" element={<Historico />} />
             </Route>
             <Route path="*" element={<Navigate to="/home" replace />} />

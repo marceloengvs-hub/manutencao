@@ -6,6 +6,7 @@ import toast from 'react-hot-toast'
 const ALLOWED_EMAILS = [
   'marcelo.engvs@gmail.com',
   'marcelo.sousa@ufg.br',
+  'ipelab.suporte@gmail.com',
   'geovaneumarques@gmail.com',
   'pedro_schaitl@ufg.br',
   'lauraduarte@ufg.br',
@@ -18,6 +19,7 @@ interface AuthState {
   session: Session | null
   loading: boolean
   signInWithGoogle: () => Promise<void>
+  signInWithGoogleIdToken: (idToken: string, nonce: string) => Promise<{ error: string | null }>
   signInWithEmail: (email: string, password: string) => Promise<{ error: string | null }>
   signUpWithEmail: (email: string, password: string, nome: string) => Promise<{ error: string | null }>
   signOut: () => Promise<void>
@@ -69,6 +71,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
+  const signInWithGoogleIdToken = useCallback(async (idToken: string, nonce: string) => {
+    const { data, error } = await supabase.auth.signInWithIdToken({
+      provider: 'google',
+      token: idToken,
+      nonce,
+    })
+    if (error) {
+      return { error: error.message }
+    }
+    if (data?.user?.email && !ALLOWED_EMAILS.includes(data.user.email.toLowerCase())) {
+      await supabase.auth.signOut()
+      return { error: 'E-mail não autorizado para acesso.' }
+    }
+    return { error: null }
+  }, [])
+
 
   const signInWithEmail = useCallback(async (email: string, password: string) => {
     if (!ALLOWED_EMAILS.includes(email.toLowerCase())) {
@@ -96,7 +114,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <AuthContext.Provider value={{ user, session, loading, signInWithGoogle, signInWithEmail, signUpWithEmail, signOut }}>
+    <AuthContext.Provider value={{ user, session, loading, signInWithGoogle, signInWithGoogleIdToken, signInWithEmail, signUpWithEmail, signOut }}>
       {children}
     </AuthContext.Provider>
   )
